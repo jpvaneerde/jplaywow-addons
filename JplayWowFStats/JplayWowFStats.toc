@@ -1,0 +1,10 @@
+## Interface: 16001
+## Title: JplayWowFStats
+## Notes: Exports your stats, talents and gear for stats.jplay.cloud. Minimap button or /jws
+## Author: Jan Pieter van Eerde
+## Version: 0.2.0
+## SavedVariables: JplayWowFStatsDB
+## IconTexture: Interface\AddOns\JplayWowFStats\icon
+
+Export.lua
+Minimap.lua

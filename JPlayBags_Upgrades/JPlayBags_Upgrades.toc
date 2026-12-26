@@ -1,0 +1,12 @@
+## Interface: 16001
+## Title: JPlayBags Upgrades
+## Notes: Green arrow on bag items that are an upgrade for your class, spec and armor type.
+## Author: Jan Pieter van Eerde
+## Version: 1.3.0
+## Dependencies: JPlayBags
+## SavedVariablesPerCharacter: JPlayBagsUpgradesDB
+## IconTexture: Interface\AddOns\JPlayBags_Upgrades\icon
+
+Weights.lua
+Score.lua
+Upgrades.lua

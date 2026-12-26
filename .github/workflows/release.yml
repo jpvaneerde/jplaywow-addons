@@ -1,0 +1,39 @@
+name: release
+
+# Push a tag such as JPlayBags-v1.8.1, or run by hand from the Actions tab.
+on:
+  push:
+    tags: ["*-v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Addon and version, e.g. JPlayBags-v1.8.1"
+        required: true
+      dry_run:
+        description: "Only build the zip, do not upload"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install lupa
+      - run: for t in tests/*.py; do python "$t" || exit 1; done
+      - name: Package and upload
+        env:
+          TAG: ${{ inputs.tag || github.ref_name }}
+          DRY_RUN: ${{ inputs.dry_run && '--dry-run' || '' }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+        run: python scripts/release.py "$TAG" $DRY_RUN
+      - uses: actions/upload-artifact@v4
+        with:
+          name: addon-zip
+          path: dist/*.zip

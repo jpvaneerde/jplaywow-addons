@@ -1,0 +1,12 @@
+## Interface: 16001
+## Title: JPlayBags
+## Notes: All your bags in one window, 6 wide, with your own order for the top and the bottom.
+## Author: Jan Pieter van Eerde
+## Version: 1.8.1
+## SavedVariables: JPlayBagsDB
+## IconTexture: Interface\AddOns\JPlayBags\icon
+
+Layout.lua
+Core.lua
+Fill.lua
+Options.lua
