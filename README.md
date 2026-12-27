@@ -14,6 +14,10 @@ Each folder is exactly what goes into `World of Warcraft/_forever_/Interface/Add
 Also here: `tests/` (run the Lua code against a stubbed game API, `pip install lupa`),
 `scripts/release.py` and `branding/`.
 
+Logos come from `python3 branding/make_logos.py`. It writes each in-game `icon.tga` and a
+400x400 `branding/<addon>.png`. The upload API does not set project logos, so upload
+those PNGs on CurseForge by hand.
+
 ## One-time setup for automatic uploads
 
 1. Create the three projects on CurseForge and wait until they are approved.
