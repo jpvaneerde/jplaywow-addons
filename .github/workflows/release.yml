@@ -1,8 +1,10 @@
 name: release
 
-# Push a tag such as JPlayBags-v1.8.1, or run by hand from the Actions tab.
+# A merge to main releases every addon whose .toc version has no tag yet, then tags it.
+# Pushing a tag such as JPlayBags-v1.8.1 or running it by hand also works.
 on:
   push:
+    branches: [main]
     tags: ["*-v*"]
   workflow_dispatch:
     inputs:
@@ -15,19 +17,41 @@ on:
         default: true
 
 permissions:
-  contents: read
+  contents: write # to push the release tags
+
+concurrency:
+  group: release
 
 jobs:
   release:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # all tags
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: pip install lupa
       - run: for t in tests/*.py; do python "$t" || exit 1; done
+      - name: Release new versions
+        if: github.event_name == 'push' && github.ref_type == 'branch'
+        env:
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+        run: |
+          failed=0
+          for addon in $(jq -r 'keys_unsorted[]' curseforge.json); do
+            tag="$addon-v$(sed -n 's/^## Version:[[:space:]]*//p' "$addon/$addon.toc" | tr -d '\r')"
+            if git rev-parse -q --verify "refs/tags/$tag" >/dev/null; then continue; fi
+            if python scripts/release.py "$tag"; then
+              git tag "$tag" && git push origin "$tag" || failed=1
+            else
+              failed=1
+            fi
+          done
+          exit $failed
       - name: Package and upload
+        if: github.event_name == 'workflow_dispatch' || github.ref_type == 'tag'
         env:
           TAG: ${{ inputs.tag || github.ref_name }}
           DRY_RUN: ${{ inputs.dry_run && '--dry-run' || '' }}

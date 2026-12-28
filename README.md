@@ -18,23 +18,15 @@ Logos come from `python3 branding/make_logos.py`. It writes each in-game `icon.t
 400x400 `branding/<addon>.png`. The upload API does not set project logos, so upload
 those PNGs on CurseForge by hand.
 
-## One-time setup for automatic uploads
-
-1. Create the three projects on CurseForge and wait until they are approved.
-2. Put each project's ID (shown on its overview page) in `curseforge.json`, and check
-   that `requires` holds the real slug of the JPlayBags project (the last part of its URL).
-3. Create a token at <https://authors.curseforge.com/#/settings/api-tokens> and save it
-   in this repository as the Actions secret `CF_API_TOKEN`
-   (Settings > Secrets and variables > Actions). Never commit it.
-
 ## Releasing an update
 
 1. Raise `## Version:` in the addon's `.toc`.
 2. Add a `## <version>` section to the addon's `CHANGELOG.md`.
-3. Commit, then tag and push:
+3. Merge to `main`.
 
-       git tag JPlayBags-v1.8.2
-       git push origin main JPlayBags-v1.8.2
+The `release` workflow runs the tests, uploads every addon whose version has no tag yet
+and then tags it (`JPlayBags-v1.8.2`). Pushing such a tag by hand also works.
 
-The `release` workflow runs the tests, zips that one addon and uploads it.
-Push release tags one at a time; GitHub starts nothing when more than three arrive at once.
+The upload needs the Actions secret `CF_API_TOKEN`
+(Settings > Secrets and variables > Actions). Never commit the token.
+Project IDs and the release type are in `curseforge.json`.
