@@ -1,5 +1,6 @@
 {
   "JPlayBags": { "projectId": 1905466, "releaseType": "beta" },
   "JPlayBags_Upgrades": { "projectId": 1905477, "releaseType": "beta", "requires": ["jplaybags"] },
+  "JPlayBars": { "projectId": null, "releaseType": "beta" },
   "JplayWowFStats": { "projectId": 1905482, "releaseType": "beta" }
 }

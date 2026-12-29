@@ -6,6 +6,7 @@ Addons for World of Warcraft: Forever.
 | --- | --- |
 | `JPlayBags` | All bags in one window, with your own order for top and bottom. |
 | `JPlayBags_Upgrades` | Upgrade arrows and percentages per spec. Needs JPlayBags. |
+| `JPlayBars` | Flat action bars with your own spacing and border. |
 | `JplayWowFStats` | Exports your character to [stats.jplay.cloud](https://stats.jplay.cloud). GPL-3.0. |
 
 Each folder is exactly what goes into `World of Warcraft/_forever_/Interface/AddOns/`
@@ -29,4 +30,5 @@ and then tags it (`JPlayBags-v1.8.2`). Pushing such a tag by hand also works.
 
 The upload needs the Actions secret `CF_API_TOKEN`
 (Settings > Secrets and variables > Actions). Never commit the token.
-Project IDs and the release type are in `curseforge.json`.
+Project IDs and the release type are in `curseforge.json`. An addon without a project ID
+is not uploaded.

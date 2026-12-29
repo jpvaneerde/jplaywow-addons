@@ -1,0 +1,10 @@
+## Interface: 16001
+## Title: JPlayBars
+## Notes: Flat action bars: no Blizzard art, your own spacing and border. Move and size them in Edit Mode.
+## Author: Jan Pieter van Eerde
+## Version: 0.1.0
+## SavedVariables: JPlayBarsDB
+## IconTexture: Interface\AddOns\JPlayBars\icon
+
+Core.lua
+Options.lua

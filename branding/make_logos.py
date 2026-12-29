@@ -25,6 +25,9 @@ ADDONS = {
     "JPlayBags_Upgrades": ("#5ee66b", "#e8ffe9", [  # an upgrade arrow
         "M200 318 V244", "M164 276 L200 240 L236 276",
     ]),
+    "JPlayBars": ("#c58bff", "#f5eaff", [  # three action buttons
+        "M132 262 H168 V298 H132 Z", "M182 262 H218 V298 H182 Z", "M232 262 H268 V298 H232 Z",
+    ]),
     "JplayWowFStats": ("#57e6ff", "#e9fdff", [  # stat bars
         "M158 316 V288", "M200 316 V266", "M242 316 V242",
     ]),

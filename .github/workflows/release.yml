@@ -42,6 +42,8 @@ jobs:
           failed=0
           for addon in $(jq -r 'keys_unsorted[]' curseforge.json); do
             tag="$addon-v$(sed -n 's/^## Version:[[:space:]]*//p' "$addon/$addon.toc" | tr -d '\r')"
+            # no CurseForge project yet
+            if [ "$(jq -r ".$addon.projectId" curseforge.json)" = null ]; then continue; fi
             if git rev-parse -q --verify "refs/tags/$tag" >/dev/null; then continue; fi
             if python scripts/release.py "$tag"; then
               git tag "$tag" && git push origin "$tag" || failed=1
